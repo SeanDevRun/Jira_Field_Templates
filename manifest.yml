@@ -1,0 +1,24 @@
+modules:
+  jira:issueAction:
+    - key: jira-field-templates-hello-world-issue-action
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Jira Field Templates
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/afb09235-a8b4-4557-9480-50a18bcf60c8
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
